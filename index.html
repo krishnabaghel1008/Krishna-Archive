@@ -1402,82 +1402,114 @@
       renderer.setClearAlpha(0);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(innerWidth, innerHeight, false);
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.12;
 
       const camDist = (w) => (w < 768 ? 28 : w < 1200 ? 24 : 22);
       const camFov = (w) => (w < 768 ? 58 : w < 1200 ? 54 : 52);
 
       const scene = new THREE.Scene();
-      const helixPmrem = new THREE.PMREMGenerator(renderer);
-      const helixRoomEnv = new RoomEnvironment();
-      scene.environment = helixPmrem.fromScene(helixRoomEnv, 0.04).texture;
-      scene.environmentIntensity = 0.9;
-      helixRoomEnv.dispose();
-      helixPmrem.dispose();
-
-      const helixKey = new THREE.DirectionalLight(0xfff1e6, 2.2);
-      helixKey.position.set(8, 10, 12);
-      scene.add(helixKey);
-
-      const helixRim = new THREE.DirectionalLight(0xd9261c, 3.2);
-      helixRim.position.set(-10, 4, -8);
-      scene.add(helixRim);
-
-      const helixFill = new THREE.DirectionalLight(0x8fa6c9, 0.75);
-      helixFill.position.set(-8, -6, 8);
-      scene.add(helixFill);
-
       const camera = new THREE.PerspectiveCamera(camFov(innerWidth), innerWidth / innerHeight, 0.1, 200);
       camera.position.set(0, 0, camDist(innerWidth));
       camera.lookAt(0, 0, 0);
 
       const bgColor = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() || "#0c0202";
 
-      // Center 3D GLB model surrounded by the orbiting helix sliders
-      const helixPivot = new THREE.Group();
-      scene.add(helixPivot);
-      const helixModelMeshes = [];
-      const helixModelMats = [];
+      // Center hero portrait surrounded by the orbiting helix sliders
+      const HERO_TEX_W = 1280;
+      const HERO_TEX_H = 888; // ~1.44:1 centered on face and shoulders
+      const heroCanvas = document.createElement("canvas");
+      heroCanvas.width = HERO_TEX_W;
+      heroCanvas.height = HERO_TEX_H;
+      const heroCtx = heroCanvas.getContext("2d");
+      heroCtx.fillStyle = bgColor;
+      heroCtx.fillRect(0, 0, HERO_TEX_W, HERO_TEX_H);
 
-      const helixGltfLoader = new GLTFLoader();
-      helixGltfLoader.setMeshoptDecoder(MeshoptDecoder);
-      helixGltfLoader.load(
-        "assets/helix-model.glb",
-        (gltf) => {
-          const model = gltf.scene;
-          const box = new THREE.Box3().setFromObject(model);
-          const center = box.getCenter(new THREE.Vector3());
-          const size = box.getSize(new THREE.Vector3());
-          const maxDim = Math.max(size.x, size.y, size.z) || 1;
-          const scale = 11.5 / maxDim;
-          model.scale.setScalar(scale);
-          model.position.copy(center).multiplyScalar(-scale);
+      const heroTex = new THREE.CanvasTexture(heroCanvas);
+      heroTex.colorSpace = THREE.SRGBColorSpace;
+      heroTex.minFilter = THREE.LinearFilter;
+      heroTex.magFilter = THREE.LinearFilter;
+      heroTex.generateMipmaps = false;
+      heroTex.anisotropy = 4;
 
-          const seenMats = new Set();
-          model.traverse((child) => {
-            if (child.isMesh) {
-              helixModelMeshes.push(child);
-              const mats = Array.isArray(child.material) ? child.material : [child.material];
-              mats.forEach((mat) => {
-                if (mat && !seenMats.has(mat)) {
-                  seenMats.add(mat);
-                  helixModelMats.push({
-                    mat,
-                    origTransparent: mat.transparent,
-                    origOpacity: mat.opacity,
-                  });
-                }
-              });
-            }
-          });
-          helixPivot.add(model);
-        },
-        undefined,
-        (err) => {
-          console.error("Failed to load helix GLB model:", err);
+      const heroImg = new Image();
+      heroImg.decoding = "async";
+      heroImg.onload = () => {
+        const sx = 122;
+        const sy = 0;
+        const sw = 780;
+        const sh = 540;
+        heroCtx.drawImage(heroImg, sx, sy, sw, sh, 0, 0, HERO_TEX_W, HERO_TEX_H);
+        heroTex.needsUpdate = true;
+      };
+      heroImg.src = "assets/hero.jpg";
+
+      const heroVertShader = /* glsl */ `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
         }
-      );
+      `;
+
+      const heroFragShader = /* glsl */ `
+        uniform sampler2D uMap;
+        uniform float uOpacity;
+        uniform vec2 uSize;
+        uniform float uRadius;
+        uniform float uTexAspect;
+        uniform float uVignette;
+        varying vec2 vUv;
+
+        float sdRoundedBox(vec2 p, vec2 b, float r) {
+          vec2 q = abs(p) - b + r;
+          return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
+        }
+
+        void main() {
+          if (uOpacity <= 0.001) discard;
+          vec2 p = (vUv - 0.5) * uSize;
+          float d = sdRoundedBox(p, uSize * 0.5, uRadius);
+          if (d > 0.0) discard;
+
+          float planeAspect = uSize.x / max(uSize.y, 0.0001);
+          vec2 uv = vUv;
+          if (planeAspect > uTexAspect) {
+            float scaleY = uTexAspect / planeAspect;
+            uv.y = (uv.y - 0.5) * scaleY + 0.5;
+          } else {
+            float scaleX = planeAspect / uTexAspect;
+            uv.x = (uv.x - 0.5) * scaleX + 0.5;
+          }
+
+          vec4 tex = texture2D(uMap, uv);
+          float dist = length((vUv - 0.5) * vec2(1.15, 1.35));
+          float vig = 1.0 - smoothstep(0.38, 0.92, dist) * uVignette;
+          vec3 col = tex.rgb * vig;
+
+          gl_FragColor = vec4(col, tex.a * uOpacity);
+          #include <colorspace_fragment>
+        }
+      `;
+
+      const heroMat = new THREE.ShaderMaterial({
+        vertexShader: heroVertShader,
+        fragmentShader: heroFragShader,
+        uniforms: {
+          uMap: { value: heroTex },
+          uOpacity: { value: 1.0 },
+          uSize: { value: new THREE.Vector2(14, 10) },
+          uRadius: { value: 0.35 },
+          uTexAspect: { value: HERO_TEX_W / HERO_TEX_H },
+          uVignette: { value: 0.25 },
+        },
+        transparent: true,
+        depthWrite: true,
+        depthTest: true,
+      });
+
+      const heroMesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), heroMat);
+      heroMesh.position.set(0, 0, -0.5);
+      heroMesh.renderOrder = 0;
+      scene.add(heroMesh);
 
       // Ambient-backed full poster CanvasTextures (1024 x 899) so vertical, square, and landscape designs remain uncropped
       const CARD_ASPECT = 360 / 410;
@@ -1876,13 +1908,11 @@
 
       // Single rAF loop via gsap.ticker
       let waveT = 0;
-      let modelTime = 0;
 
       function tick(time, deltaTime) {
         if (!isInView) return;
 
         const dt = Math.min(deltaTime / 1000, 0.05);
-        modelTime += dt;
         const p = progress.value;
 
         // Grid progress & handover
@@ -1891,25 +1921,25 @@
         const rawDom = clamp(0, 1, (g - 0.9) / 0.1);
         const dom = rawDom >= 0.999 ? 1 : rawDom;
 
-        // Center 3D GLB model inside the R=12 helix (rotates gently while sliders orbit around it, fades as grid arrives)
-        const modelFade = 1 - clamp(0, 1, g / 0.30);
-        helixPivot.visible = modelFade > 0.01;
-        if (helixPivot.visible) {
-          helixPivot.rotation.y = modelTime * 0.45 + p * Math.PI * 1.5;
-          helixPivot.position.y = Math.sin(modelTime * 1.1) * 0.25;
-          helixPivot.scale.setScalar(lerp(0.75, 1, modelFade));
-          for (let m = 0; m < helixModelMats.length; m++) {
-            const entry = helixModelMats[m];
-            if (modelFade < 0.99) {
-              entry.mat.transparent = true;
-              entry.mat.opacity = entry.origOpacity * modelFade;
-              entry.mat.depthWrite = false;
-            } else {
-              entry.mat.transparent = entry.origTransparent;
-              entry.mat.opacity = entry.origOpacity;
-              entry.mat.depthWrite = !entry.origTransparent;
-            }
-          }
+        // Hero centerpiece inside the helix orbit (stays framed while cards spin around it, fades as grid arrives)
+        const fov = camFov(innerWidth);
+        const dist = camDist(innerWidth);
+        const heroDist = dist - heroMesh.position.z;
+        const fullH = 2 * Math.tan((fov * Math.PI) / 360) * heroDist;
+        const fullW = (innerWidth / innerHeight) * fullH;
+
+        const orbitW = Math.min(14.5, fullW * 0.78);
+        const orbitH = orbitW / (HERO_TEX_W / HERO_TEX_H);
+        const heroFade = 1 - clamp(0, 1, g / 0.32);
+
+        heroMesh.visible = heroFade > 0.001;
+        if (heroMesh.visible) {
+          heroMesh.scale.set(orbitW, orbitH, 1);
+          heroMat.uniforms.uSize.value.set(orbitW, orbitH);
+          heroMat.uniforms.uRadius.value = 0.35;
+          heroMat.uniforms.uVignette.value = 0.25;
+          heroMat.uniforms.uOpacity.value = heroFade;
+          heroMat.depthWrite = heroFade > 0.99;
         }
 
         // Helix update
@@ -1930,12 +1960,9 @@
         let hoveredMesh = null;
         if (pointerActive && visibleMeshes.length > 0 && p < RIBBON_END) {
           raycaster.setFromCamera(pointer, camera);
-          const targets =
-            helixPivot.visible && helixModelMeshes.length > 0
-              ? [...visibleMeshes, ...helixModelMeshes]
-              : visibleMeshes;
+          const targets = heroMesh.visible ? [...visibleMeshes, heroMesh] : visibleMeshes;
           const hits = raycaster.intersectObjects(targets, false);
-          if (hits.length > 0 && visibleMeshes.includes(hits[0].object)) {
+          if (hits.length > 0 && hits[0].object !== heroMesh) {
             hoveredMesh = hits[0].object;
           }
         }
