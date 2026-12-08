@@ -76,7 +76,7 @@
       pointer-events: none;
     }
 
-    .intro {
+    .helix {
       position: relative;
       width: 100%;
       height: 100vh;
@@ -107,14 +107,6 @@
       inset: 0;
       background: radial-gradient(circle at 50% 44%, rgba(9, 4, 4, 0.08) 28%, rgba(9, 4, 4, 0.72) 100%);
       pointer-events: none;
-    }
-
-    .helix {
-      position: relative;
-      width: 100%;
-      height: 700vh;
-      z-index: 2;
-      border-top: 1px solid rgba(255, 255, 255, 0.11);
     }
 
     /* Featured Instagram Reel section between Intro and Sliders */
@@ -223,14 +215,12 @@
     .stage {
       position: relative;
       width: 100%;
-      height: var(--stage-h, 100vh);
+      height: 100vh;
       overflow: hidden;
     }
 
     .view {
-      position: absolute;
-      top: 0;
-      left: 0;
+      position: relative;
       width: 100%;
       height: 100vh;
       z-index: 2;
@@ -392,12 +382,29 @@
       white-space: nowrap;
     }
 
+    .work-section {
+      position: relative;
+      width: 100%;
+      border-top: 1px solid rgba(255, 255, 255, 0.11);
+      background: rgba(12, 2, 2, 0.2);
+      z-index: 2;
+    }
+
+    .work-head {
+      padding: clamp(24px, 3vw, 42px) clamp(20px, 3.2vw, 48px);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .work-head .about-label {
+      margin: 0;
+    }
+
     .work {
-      --line: 0;
-      --dom: 0;
-      position: absolute;
-      top: 0;
-      left: 0;
+      --line: 1;
+      --dom: 1;
+      position: relative;
       width: 100%;
       z-index: 1;
       display: grid;
@@ -538,20 +545,8 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .helix {
-        height: auto !important;
-      }
-      .stage {
-        height: auto !important;
-      }
-      .view {
+      .gl {
         display: none;
-      }
-      .work {
-        position: relative !important;
-        top: 0 !important;
-        --line: 1;
-        --dom: 1;
       }
     }
 
@@ -892,38 +887,44 @@
     <img src="assets/hero.jpg" alt="" />
   </div>
 
-  <section class="intro" id="top">
-    <nav class="nav">
-      <a href="#top">Index</a>
-      <div class="nav-links">
-        <a href="#work">Work</a>
-        <span class="nav-sep" aria-hidden="true">/</span>
-        <a href="#about">About</a>
-        <span class="nav-sep" aria-hidden="true">/</span>
-        <a href="#contact">Contact</a>
-      </div>
-      <a href="#work">2026</a>
-    </nav>
+  <section class="helix" id="top">
+    <div class="stage">
+      <div class="view">
+        <nav class="nav">
+          <a href="#top">Index</a>
+          <div class="nav-links">
+            <a href="#work">Work</a>
+            <span class="nav-sep" aria-hidden="true">/</span>
+            <a href="#about">About</a>
+            <span class="nav-sep" aria-hidden="true">/</span>
+            <a href="#contact">Contact</a>
+          </div>
+          <a href="#work">2026</a>
+        </nav>
 
-    <div class="intro-bg">
-      <img src="assets/hero.jpg" alt="Krishna portrait" />
-    </div>
+        <div class="intro-bg">
+          <img src="assets/hero.jpg" alt="Krishna portrait" />
+        </div>
 
-    <div class="frame">
-      <div class="line-top">
-        <h1 class="word" data-split aria-label="KRISHNA">KRISHNA</h1>
-      </div>
-      <div class="line-bottom">
-        <p class="word" data-split aria-label="ARCHIVE">ARCHIVE</p>
-        <div class="counter">
-          <span class="counter-inner">(06)</span>
+        <canvas class="gl"></canvas>
+
+        <div class="frame">
+          <div class="line-top">
+            <h1 class="word" data-split aria-label="KRISHNA">KRISHNA</h1>
+          </div>
+          <div class="line-bottom">
+            <p class="word" data-split aria-label="ARCHIVE">ARCHIVE</p>
+            <div class="counter">
+              <span class="counter-inner">(06)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="foot">
+          <p class="bio">Selected works and visual experiments.</p>
+          <span class="scroll-cue">scroll down</span>
         </div>
       </div>
-    </div>
-
-    <div class="foot">
-      <p class="bio">Selected works and visual experiments.</p>
-      <span class="scroll-cue">scroll down</span>
     </div>
   </section>
 
@@ -955,14 +956,12 @@
     </div>
   </section>
 
-  <section class="helix">
-    <div class="stage">
-      <div class="view">
-        <canvas class="gl"></canvas>
-      </div>
-
-      <div class="work" id="work"></div>
+  <section class="work-section" id="work" aria-labelledby="work-heading">
+    <div class="work-head">
+      <p class="about-label" id="work-heading">SELECTED WORKS</p>
+      <span class="about-num">06</span>
     </div>
+    <div class="work"></div>
   </section>
 
   <section class="about" id="about" aria-labelledby="about-heading">
@@ -1291,10 +1290,9 @@
     function initExperience() {
       gsap.registerPlugin(ScrollTrigger);
 
-      const introSection = document.querySelector(".intro");
-      const introBg = document.querySelector(".intro-bg");
       const section = document.querySelector(".helix");
-      const stage = document.querySelector(".stage");
+      const introBg = document.querySelector(".intro-bg");
+      const workSection = document.querySelector("#work");
       const canvas = document.querySelector(".gl");
       const nav = document.querySelector(".nav");
       const foot = document.querySelector(".foot");
@@ -1303,13 +1301,12 @@
       const lineTop = document.querySelector(".line-top");
       const lineBottom = document.querySelector(".line-bottom");
       const counter = document.querySelector(".counter");
+      const counterInner = document.querySelector(".counter-inner");
       const chars = document.querySelectorAll(".ch");
-      const cellImgs = Array.from(document.querySelectorAll(".cell-img"));
 
       const clamp = (min, max, val) => Math.max(min, Math.min(max, val));
-      const lerp = (a, b, t) => a + (b - a) * t;
 
-      // 2. Intro timeline
+      // Intro timeline
       gsap.set(introBg, { opacity: 0, scale: 1.05 });
       gsap.set(chars, { yPercent: 40, opacity: 0, filter: "blur(12px)" });
       gsap.set([nav, foot, counter], { opacity: 0, y: 8 });
@@ -1336,46 +1333,18 @@
           0.5
         );
 
-      // Intro headline parting as visitor scrolls out of the intro into the Reel section
-      const partTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: introSection,
-          start: "top top",
-          end: "bottom top",
-          scrub: 0.6,
-          invalidateOnRefresh: true,
-        },
-      });
-
-      partTl
-        .to(lineTop, { x: () => innerWidth * 0.55, ease: "none", duration: 1 }, 0)
-        .to(lineBottom, { x: () => -innerWidth * 0.55, ease: "none", duration: 1 }, 0)
-        .to(scrollCue, { opacity: 0, ease: "none", duration: 0.2 }, 0)
-        .to(bio, { opacity: 0, y: 24, ease: "none", duration: 0.35 }, 0);
-
-      // 3. Scroll engine for Helix sliders + grid
-      const PIN_VH = (w) => (w < 768 ? 2.5 : 6);
+      // Pin the Hero section while scrolling so the 12 curved cards spin right across the Hero portrait
+      const PIN_VH = (w) => (w < 768 ? 2.2 : 4.2);
       const pinLen = () => innerHeight * PIN_VH(innerWidth);
-      const getGridTop = () => (innerWidth < 768 ? innerHeight * 0.24 : innerHeight * (300 / 825));
-
+      const partLen = () => pinLen() * 0.45;
       const progress = { value: 0 };
-
-      function layoutSection() {
-        const gridTop = getGridTop();
-        work.style.top = gridTop + "px";
-        const stageH = Math.max(innerHeight, gridTop + work.offsetHeight + innerWidth * (50 / 1440));
-        stage.style.setProperty("--stage-h", stageH + "px");
-        section.style.height = pinLen() + stageH + "px";
-      }
-
-      layoutSection();
 
       ScrollTrigger.create({
         trigger: section,
         start: "top top",
         end: () => "+=" + pinLen(),
-        pin: stage,
-        pinSpacing: false,
+        pin: true,
+        pinSpacing: true,
         anticipatePin: 1,
         invalidateOnRefresh: true,
         onUpdate: (st) => {
@@ -1383,21 +1352,50 @@
         },
       });
 
-      // Nav Work shortcut scrolls smoothly to the landed grid
+      const partTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: "top top",
+          end: () => "+=" + partLen(),
+          scrub: 0.6,
+          invalidateOnRefresh: true,
+        },
+      });
+
+      partTl
+        .to(lineTop, { x: () => innerWidth, ease: "none", duration: 1 }, 0)
+        .to(lineBottom, { x: () => -innerWidth, ease: "none", duration: 1 }, 0)
+        .to(scrollCue, { opacity: 0, ease: "none", duration: 0.15 }, 0)
+        .to(bio, { opacity: 0, y: 24, ease: "none", duration: 0.3 }, 0);
+
+      // Nav Work shortcut scrolls smoothly to the 6-card grid below the Instagram Reel
       document.querySelectorAll('.nav a[href="#work"]').forEach((workLink) => {
         workLink.addEventListener("click", (e) => {
           e.preventDefault();
-          const targetY = section.offsetTop + pinLen();
-          window.scrollTo({ top: targetY, behavior: "smooth" });
+          if (workSection) {
+            workSection.scrollIntoView({ behavior: "smooth" });
+          }
         });
       });
 
+      gsap.from(".work .cell", {
+        y: 28,
+        opacity: 0,
+        duration: 0.75,
+        stagger: 0.07,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: workSection,
+          start: "top 82%",
+          once: true,
+        },
+      });
+
       document.fonts?.ready.then(() => {
-        layoutSection();
         ScrollTrigger.refresh();
       });
 
-      // 4. Three.js scene setup
+      // Three.js scene setup (spinning sliders over the Hero portrait)
       const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
       renderer.setClearAlpha(0);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -1412,104 +1410,6 @@
       camera.lookAt(0, 0, 0);
 
       const bgColor = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() || "#0c0202";
-
-      // Center hero portrait surrounded by the orbiting helix sliders
-      const HERO_TEX_W = 1280;
-      const HERO_TEX_H = 888; // ~1.44:1 centered on face and shoulders
-      const heroCanvas = document.createElement("canvas");
-      heroCanvas.width = HERO_TEX_W;
-      heroCanvas.height = HERO_TEX_H;
-      const heroCtx = heroCanvas.getContext("2d");
-      heroCtx.fillStyle = bgColor;
-      heroCtx.fillRect(0, 0, HERO_TEX_W, HERO_TEX_H);
-
-      const heroTex = new THREE.CanvasTexture(heroCanvas);
-      heroTex.colorSpace = THREE.SRGBColorSpace;
-      heroTex.minFilter = THREE.LinearFilter;
-      heroTex.magFilter = THREE.LinearFilter;
-      heroTex.generateMipmaps = false;
-      heroTex.anisotropy = 4;
-
-      const heroImg = new Image();
-      heroImg.decoding = "async";
-      heroImg.onload = () => {
-        const sx = 122;
-        const sy = 0;
-        const sw = 780;
-        const sh = 540;
-        heroCtx.drawImage(heroImg, sx, sy, sw, sh, 0, 0, HERO_TEX_W, HERO_TEX_H);
-        heroTex.needsUpdate = true;
-      };
-      heroImg.src = "assets/hero.jpg";
-
-      const heroVertShader = /* glsl */ `
-        varying vec2 vUv;
-        void main() {
-          vUv = uv;
-          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-        }
-      `;
-
-      const heroFragShader = /* glsl */ `
-        uniform sampler2D uMap;
-        uniform float uOpacity;
-        uniform vec2 uSize;
-        uniform float uRadius;
-        uniform float uTexAspect;
-        uniform float uVignette;
-        varying vec2 vUv;
-
-        float sdRoundedBox(vec2 p, vec2 b, float r) {
-          vec2 q = abs(p) - b + r;
-          return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
-        }
-
-        void main() {
-          if (uOpacity <= 0.001) discard;
-          vec2 p = (vUv - 0.5) * uSize;
-          float d = sdRoundedBox(p, uSize * 0.5, uRadius);
-          if (d > 0.0) discard;
-
-          float planeAspect = uSize.x / max(uSize.y, 0.0001);
-          vec2 uv = vUv;
-          if (planeAspect > uTexAspect) {
-            float scaleY = uTexAspect / planeAspect;
-            uv.y = (uv.y - 0.5) * scaleY + 0.5;
-          } else {
-            float scaleX = planeAspect / uTexAspect;
-            uv.x = (uv.x - 0.5) * scaleX + 0.5;
-          }
-
-          vec4 tex = texture2D(uMap, uv);
-          float dist = length((vUv - 0.5) * vec2(1.15, 1.35));
-          float vig = 1.0 - smoothstep(0.38, 0.92, dist) * uVignette;
-          vec3 col = tex.rgb * vig;
-
-          gl_FragColor = vec4(col, tex.a * uOpacity);
-          #include <colorspace_fragment>
-        }
-      `;
-
-      const heroMat = new THREE.ShaderMaterial({
-        vertexShader: heroVertShader,
-        fragmentShader: heroFragShader,
-        uniforms: {
-          uMap: { value: heroTex },
-          uOpacity: { value: 1.0 },
-          uSize: { value: new THREE.Vector2(14, 10) },
-          uRadius: { value: 0.35 },
-          uTexAspect: { value: HERO_TEX_W / HERO_TEX_H },
-          uVignette: { value: 0.25 },
-        },
-        transparent: true,
-        depthWrite: true,
-        depthTest: true,
-      });
-
-      const heroMesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), heroMat);
-      heroMesh.position.set(0, 0, -0.5);
-      heroMesh.renderOrder = 0;
-      scene.add(heroMesh);
 
       // Ambient-backed full poster CanvasTextures (1024 x 899) so vertical, square, and landscape designs remain uncropped
       const CARD_ASPECT = 360 / 410;
@@ -1602,7 +1502,6 @@
       const CARD_W = 5.8;
       const CARD_H = ASPECT * CARD_W;
       const SPACING = 6.2;
-      const RIBBON_END = 400 / 600;
       const EXTRA = (HELIX_ITEMS.length - 9) * SPACING;
 
       const ribbonVertShader = /* glsl */ `
@@ -1721,133 +1620,6 @@
         geo.computeBoundingSphere();
       }
 
-      // 5. Grid flying cards
-      const GRID_FROM = ((0.5 * LEN + 55.4 + 10) / (LEN + 55.4)) * RIBBON_END;
-
-      const gridVertShader = /* glsl */ `
-        varying vec2 vUv;
-        void main() {
-          vUv = uv;
-          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-        }
-      `;
-
-      const gridFragShader = /* glsl */ `
-        uniform sampler2D uMap;
-        uniform float uOpacity;
-        uniform vec2 uSize;
-        uniform float uRadius;
-        varying vec2 vUv;
-
-        float sdRoundedBox(vec2 p, vec2 b, float r) {
-          vec2 q = abs(p) - b + r;
-          return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
-        }
-
-        void main() {
-          if (uOpacity <= 0.001) discard;
-          vec2 p = (vUv - 0.5) * uSize;
-          float d = sdRoundedBox(p, uSize * 0.5, uRadius);
-          if (d > 0.0) discard;
-          vec4 tex = texture2D(uMap, vUv);
-          gl_FragColor = vec4(tex.rgb, tex.a * uOpacity);
-          #include <colorspace_fragment>
-        }
-      `;
-
-      const gridCards = cellImgs.map((_, i) => {
-        const mat = new THREE.ShaderMaterial({
-          vertexShader: gridVertShader,
-          fragmentShader: gridFragShader,
-          uniforms: {
-            uMap: { value: textures[i] },
-            uOpacity: { value: 1.0 },
-            uSize: { value: new THREE.Vector2(1, 1) },
-            uRadius: { value: 0.1 },
-          },
-          transparent: true,
-          depthWrite: false,
-        });
-
-        const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1, 20, 12), mat);
-        mesh.visible = false;
-        mesh.renderOrder = 2;
-        scene.add(mesh);
-
-        return {
-          mesh,
-          mat,
-          cw: 1,
-          ch: 1,
-          slotX: 0,
-          slotY: 0,
-          entryX: 0,
-          entryY: 0,
-          col: 0,
-          cols: 3,
-          waveAmt: 0,
-          flat: true,
-        };
-      });
-
-      function rebuildGridCards() {
-        const fov = camFov(innerWidth);
-        const dist = camDist(innerWidth);
-        const ppu = innerHeight / (2 * Math.tan((fov * Math.PI) / 360) * dist);
-        const halfH = Math.tan((fov * Math.PI) / 360) * dist;
-        const halfW = (innerWidth / innerHeight) * halfH;
-        const cols = innerWidth < 768 ? 2 : 3;
-        const stageRect = stage.getBoundingClientRect();
-
-        gridCards.forEach((card, i) => {
-          const el = cellImgs[i];
-          const rect = el.getBoundingClientRect();
-          const cx = rect.left - stageRect.left + rect.width * 0.5;
-          const cy = rect.top - stageRect.top + rect.height * 0.5;
-
-          const CW = rect.width / ppu;
-          const CH = rect.height / ppu;
-          const slotX = (cx - innerWidth * 0.5) / ppu;
-          const slotY = (innerHeight * 0.5 - cy) / ppu;
-
-          const col = i % cols;
-          const row = Math.floor(i / cols);
-
-          let entryX = slotX;
-          let entryY = slotY;
-          if (cols === 3) {
-            if (col === 0) {
-              entryX = -halfW - 2 * CW;
-            } else if (col === 2) {
-              entryX = halfW + 2 * CW;
-            } else {
-              entryY = row === 0 ? halfH + 2 * CH : slotY - 2 * halfH;
-            }
-          } else {
-            entryX = col === 0 ? -halfW - 2 * CW : halfW + 2 * CW;
-          }
-
-          card.mesh.geometry.dispose();
-          const geo = new THREE.PlaneGeometry(CW, CH, 20, 12);
-          card.mesh.geometry = geo;
-          card.cw = CW;
-          card.ch = CH;
-          card.slotX = slotX;
-          card.slotY = slotY;
-          card.entryX = entryX;
-          card.entryY = entryY;
-          card.col = col;
-          card.cols = cols;
-          card.flat = true;
-
-          const radiusPx = parseFloat(getComputedStyle(el).borderRadius) || 6;
-          card.mat.uniforms.uSize.value.set(CW, CH);
-          card.mat.uniforms.uRadius.value = radiusPx / ppu;
-        });
-      }
-
-      rebuildGridCards();
-
       // Pointer / hover state for helix ribbons
       const pointer = new THREE.Vector2(-99, -99);
       const raycaster = new THREE.Raycaster();
@@ -1863,11 +1635,7 @@
         pointerActive = false;
       });
 
-      // Resize handler + ResizeObserver
-      let lastW = innerWidth;
-      let lastH = innerHeight;
-      let lastWorkH = work.offsetHeight;
-
+      // Resize handler
       function syncLayout() {
         const w = innerWidth;
         const h = innerHeight;
@@ -1878,25 +1646,12 @@
         camera.position.set(0, 0, camDist(w));
         camera.lookAt(0, 0, 0);
         camera.updateProjectionMatrix();
-
-        layoutSection();
         ScrollTrigger.refresh();
-        rebuildGridCards();
-        lastW = w;
-        lastH = h;
-        lastWorkH = work.offsetHeight;
       }
 
       window.addEventListener("resize", syncLayout);
 
-      const ro = new ResizeObserver(() => {
-        if (innerWidth !== lastW || innerHeight !== lastH || work.offsetHeight !== lastWorkH) {
-          syncLayout();
-        }
-      });
-      ro.observe(work);
-
-      // IntersectionObserver gates rendering when section is off-screen
+      // IntersectionObserver gates rendering when hero/helix is off-screen
       let isInView = true;
       const io = new IntersectionObserver(
         (entries) => {
@@ -1907,43 +1662,17 @@
       io.observe(section);
 
       // Single rAF loop via gsap.ticker
-      let waveT = 0;
-
       function tick(time, deltaTime) {
         if (!isInView) return;
 
         const dt = Math.min(deltaTime / 1000, 0.05);
         const p = progress.value;
 
-        // Grid progress & handover
-        const g = clamp(0, 1, (p - GRID_FROM) / (1 - GRID_FROM));
-        const lines = clamp(0, 1, (g - 0.5) / 0.35);
-        const rawDom = clamp(0, 1, (g - 0.9) / 0.1);
-        const dom = rawDom >= 0.999 ? 1 : rawDom;
+        // Fade counter early as scrolling begins over the hero
+        counterInner.style.opacity = clamp(0, 1, 1 - 6 * p).toFixed(4);
 
-        // Hero centerpiece inside the helix orbit (stays framed while cards spin around it, fades as grid arrives)
-        const fov = camFov(innerWidth);
-        const dist = camDist(innerWidth);
-        const heroDist = dist - heroMesh.position.z;
-        const fullH = 2 * Math.tan((fov * Math.PI) / 360) * heroDist;
-        const fullW = (innerWidth / innerHeight) * fullH;
-
-        const orbitW = Math.min(14.5, fullW * 0.78);
-        const orbitH = orbitW / (HERO_TEX_W / HERO_TEX_H);
-        const heroFade = 1 - clamp(0, 1, g / 0.32);
-
-        heroMesh.visible = heroFade > 0.001;
-        if (heroMesh.visible) {
-          heroMesh.scale.set(orbitW, orbitH, 1);
-          heroMat.uniforms.uSize.value.set(orbitW, orbitH);
-          heroMat.uniforms.uRadius.value = 0.35;
-          heroMat.uniforms.uVignette.value = 0.25;
-          heroMat.uniforms.uOpacity.value = heroFade;
-          heroMat.depthWrite = heroFade > 0.99;
-        }
-
-        // Helix update
-        const r = Math.min(1, p / RIBBON_END);
+        // Full 0 -> 1 helix sweep right over the Hero portrait while pinned
+        const r = clamp(0, 1, p);
         const lead = r * (LEN + 55.4 + EXTRA) - 55.4 - EXTRA + 25;
 
         const visibleMeshes = [];
@@ -1958,11 +1687,10 @@
         }
 
         let hoveredMesh = null;
-        if (pointerActive && visibleMeshes.length > 0 && p < RIBBON_END) {
+        if (pointerActive && visibleMeshes.length > 0 && r < 1) {
           raycaster.setFromCamera(pointer, camera);
-          const targets = heroMesh.visible ? [...visibleMeshes, heroMesh] : visibleMeshes;
-          const hits = raycaster.intersectObjects(targets, false);
-          if (hits.length > 0 && hits[0].object !== heroMesh) {
+          const hits = raycaster.intersectObjects(visibleMeshes, false);
+          if (hits.length > 0) {
             hoveredMesh = hits[0].object;
           }
         }
@@ -1978,66 +1706,8 @@
           }
         }
 
-        work.style.setProperty("--line", lines.toFixed(4));
-        work.style.setProperty("--dom", dom.toFixed(4));
-        canvas.style.pointerEvents = dom >= 1 ? "none" : "auto";
-        canvas.style.cursor = hoveredMesh && dom < 1 ? "pointer" : "";
-
-        waveT += 1.08 * dt;
-        const cardOpacity = 1 - dom;
-        const showGridCards = g > 0 && dom < 1;
-
-        for (let i = 0; i < gridCards.length; i++) {
-          const card = gridCards[i];
-          const n = clamp(0, 1, (g - 0.08 * i) / 0.4);
-          const e = 1 - Math.pow(1 - n, 3);
-
-          const isFlying = n > 0 && n < 1;
-          if (isFlying) {
-            card.waveAmt = Math.min(1, card.waveAmt + 1.8 * dt);
-          } else {
-            card.waveAmt = Math.max(0, card.waveAmt - 0.72 * dt);
-          }
-
-          card.mesh.visible = showGridCards && n > 0;
-          if (!card.mesh.visible) continue;
-
-          card.mesh.position.x = lerp(card.entryX, card.slotX, e);
-          card.mesh.position.y = lerp(card.entryY, card.slotY, e);
-          card.mat.uniforms.uOpacity.value = cardOpacity;
-
-          const posAttr = card.mesh.geometry.attributes.position;
-          const uvAttr = card.mesh.geometry.attributes.uv;
-          const arr = posAttr.array;
-
-          if (card.waveAmt > 0.0005) {
-            card.flat = false;
-            const isMiddle = card.cols === 3 && card.col === 1;
-            const isRight = card.col === card.cols - 1;
-
-            for (let vIdx = 0; vIdx < posAttr.count; vIdx++) {
-              const u = uvAttr.getX(vIdx);
-              const v = uvAttr.getY(vIdx);
-              const down = 1 - v;
-              let s;
-              if (isMiddle) {
-                s = down;
-              } else {
-                const across = isRight ? u : 1 - u;
-                s = (across + down) * 0.5;
-              }
-              const z = card.waveAmt * s * Math.sin(s * Math.PI * 0.9 - 2 * waveT) * card.cw * 0.12;
-              arr[vIdx * 3 + 2] = z;
-            }
-            posAttr.needsUpdate = true;
-          } else if (!card.flat) {
-            for (let vIdx = 0; vIdx < posAttr.count; vIdx++) {
-              arr[vIdx * 3 + 2] = 0;
-            }
-            posAttr.needsUpdate = true;
-            card.flat = true;
-          }
-        }
+        canvas.style.pointerEvents = r >= 1 ? "none" : "auto";
+        canvas.style.cursor = hoveredMesh && r < 1 ? "pointer" : "";
 
         renderer.render(scene, camera);
       }
