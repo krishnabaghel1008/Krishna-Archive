@@ -1,0 +1,2022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Krishna Archive</title>
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet" />
+  <script>
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("will-animate");
+    }
+  </script>
+  <style>
+    :root {
+      --bg: #0c0202;
+      --fg: #f4f1ec;
+      --u: min(calc(100vw / 1440), calc(100vh / 825));
+      --stage-h: 100vh;
+    }
+
+    @media (max-width: 767px) {
+      :root {
+        --u: calc(100vw / 800);
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* Darker crimson hero-theme atmospheric background across all sections */
+    .theme-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .theme-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      transform: scale(1.16);
+      filter: blur(26px) brightness(0.28) contrast(1.12) saturate(1.25);
+      opacity: 0.92;
+      display: block;
+    }
+
+    .theme-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        circle at 50% 38%,
+        rgba(110, 14, 10, 0.22) 0%,
+        rgba(14, 3, 3, 0.72) 62%,
+        rgba(7, 1, 1, 0.9) 100%
+      );
+      pointer-events: none;
+    }
+
+    .intro {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .intro-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+      will-change: transform, opacity;
+    }
+
+    .intro-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      transform: scale(1.08);
+      display: block;
+    }
+
+    .intro-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 44%, rgba(9, 4, 4, 0.08) 28%, rgba(9, 4, 4, 0.72) 100%);
+      pointer-events: none;
+    }
+
+    .helix {
+      position: relative;
+      width: 100%;
+      height: 700vh;
+      z-index: 2;
+      border-top: 1px solid rgba(255, 255, 255, 0.11);
+    }
+
+    /* Featured Instagram Reel section between Intro and Sliders */
+    .reel {
+      position: relative;
+      width: 100%;
+      border-top: 1px solid rgba(255, 255, 255, 0.11);
+      background: rgba(12, 2, 2, 0.25);
+      color: var(--fg);
+      z-index: 2;
+    }
+
+    .reel-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      width: 100%;
+    }
+
+    .reel-copy {
+      padding: clamp(32px, 4vw, 64px) clamp(20px, 3.2vw, 48px);
+      border-right: 1px solid rgba(255, 255, 255, 0.11);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .reel-title {
+      font-family: "Anton", sans-serif;
+      font-weight: 400;
+      font-size: clamp(44px, 4.8vw, 80px);
+      line-height: 0.96;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .reel-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.11);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+    }
+
+    .reel-link {
+      color: var(--fg);
+      text-decoration: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .reel-link:hover {
+      opacity: 0.55;
+    }
+
+    .reel-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(32px, 4.5vw, 68px) 20px;
+      background: radial-gradient(circle at 50% 50%, rgba(168, 24, 14, 0.16) 0%, rgba(9, 4, 4, 0) 68%);
+    }
+
+    .reel-frame {
+      position: relative;
+      width: min(340px, 100%);
+      aspect-ratio: 4 / 5;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #0d0707;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .reel-frame iframe {
+      position: absolute;
+      top: -56px;
+      left: -2px;
+      width: calc(100% + 4px);
+      height: 700px;
+      border: 0;
+      display: block;
+    }
+
+    @media (max-width: 900px) {
+      .reel-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .reel-copy {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+      }
+
+      .reel-stage {
+        padding: 28px 14px;
+      }
+    }
+
+    .stage {
+      position: relative;
+      width: 100%;
+      height: var(--stage-h, 100vh);
+      overflow: hidden;
+    }
+
+    .view {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .nav {
+      position: absolute;
+      top: 15px;
+      left: 20px;
+      right: 20px;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      pointer-events: auto;
+    }
+
+    .nav a {
+      color: inherit;
+      text-decoration: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .nav a:hover {
+      opacity: 0.55;
+    }
+
+    .nav-links {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .nav-sep {
+      opacity: 0.45;
+      user-select: none;
+    }
+
+    .frame {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: calc(1440 * var(--u));
+      height: calc(825 * var(--u));
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .line-top,
+    .line-bottom {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      will-change: transform;
+    }
+
+    .line-top {
+      left: calc(155 * var(--u));
+      top: calc(78 * var(--u));
+      justify-content: flex-start;
+    }
+
+    .line-bottom {
+      right: calc(155 * var(--u));
+      top: calc(486 * var(--u));
+      justify-content: flex-end;
+      gap: calc(14 * var(--u));
+    }
+
+    .word {
+      font-family: "Anton", sans-serif;
+      font-weight: 400;
+      font-size: calc(176 * var(--u));
+      line-height: 1.4;
+      letter-spacing: calc(-1.76 * var(--u));
+      text-transform: uppercase;
+      white-space: nowrap;
+      margin: 0;
+    }
+
+    .ch {
+      display: inline-block;
+      will-change: transform, opacity, filter;
+    }
+
+    .counter {
+      align-self: flex-start;
+      margin-top: calc(50 * var(--u));
+      font-size: calc(15 * var(--u));
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .counter-inner {
+      display: inline-block;
+    }
+
+    .gl {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 2;
+      pointer-events: auto;
+    }
+
+    .hero-fallback {
+      display: none;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      z-index: 1;
+    }
+
+    .foot {
+      position: absolute;
+      bottom: 21px;
+      left: 20px;
+      right: 20px;
+      z-index: 3;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+    }
+
+    .bio {
+      margin: 0;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(16px, calc(24 * var(--u)), 24px);
+      line-height: 1.25;
+      max-width: 403px;
+    }
+
+    .scroll-cue {
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .work {
+      --line: 0;
+      --dom: 0;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid rgba(255, 255, 255, calc(0.11 * var(--line)));
+    }
+
+    .cell {
+      position: relative;
+      aspect-ratio: 480 / 460;
+      border-right: 1px solid rgba(255, 255, 255, calc(0.11 * var(--line)));
+      border-bottom: 1px solid rgba(255, 255, 255, calc(0.11 * var(--line)));
+    }
+
+    @media (min-width: 768px) {
+      .cell:nth-child(3n) {
+        border-right: none;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .nav-links {
+        display: none;
+      }
+
+      .frame {
+        top: 50%;
+        width: 100%;
+        height: 100%;
+      }
+
+      .word {
+        font-size: clamp(46px, 14.5vw, 76px);
+        line-height: 1.05;
+        letter-spacing: -0.015em;
+      }
+
+      .line-top {
+        left: 0;
+        right: 0;
+        top: 12%;
+        justify-content: center;
+      }
+
+      .line-bottom {
+        left: 0;
+        right: 0;
+        top: auto;
+        bottom: 18%;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .counter {
+        font-size: 13px;
+        margin-top: 4px;
+      }
+
+      .bio {
+        font-size: 15px;
+      }
+
+      .work {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .cell:nth-child(2n) {
+        border-right: none;
+      }
+    }
+
+    .cell-in {
+      position: absolute;
+      left: 7.2917%;
+      top: 7.5%;
+      width: 85.4167%;
+    }
+
+    .cell-img {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      aspect-ratio: 410 / 360;
+      border-radius: 6px;
+      overflow: hidden;
+      opacity: var(--dom);
+      background: var(--bg);
+    }
+
+    .cell-img .cell-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.14);
+      filter: blur(18px) brightness(0.32) saturate(1.15);
+      display: block;
+    }
+
+    .cell-img .cell-fg {
+      position: relative;
+      z-index: 1;
+      width: 94%;
+      height: 94%;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.55));
+      display: block;
+    }
+
+    .cell-cap {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: max(8px, 0.85vw);
+      font-size: max(11px, 0.9722vw);
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      opacity: var(--dom);
+    }
+
+    html.will-animate .intro-bg {
+      opacity: 0;
+    }
+
+    html.will-animate .ch {
+      opacity: 0;
+    }
+
+    html.will-animate .nav,
+    html.will-animate .foot,
+    html.will-animate .counter {
+      opacity: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .helix {
+        height: auto !important;
+      }
+      .stage {
+        height: auto !important;
+      }
+      .view {
+        display: none;
+      }
+      .work {
+        position: relative !important;
+        top: 0 !important;
+        --line: 1;
+        --dom: 1;
+      }
+    }
+
+    /* About Krishna section */
+    .about {
+      position: relative;
+      width: 100%;
+      border-top: 1px solid rgba(255, 255, 255, 0.11);
+      background: rgba(12, 2, 2, 0.25);
+      color: var(--fg);
+      z-index: 2;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      width: 100%;
+    }
+
+    .about-copy {
+      border-right: 1px solid rgba(255, 255, 255, 0.11);
+    }
+
+    .about-block {
+      padding: clamp(28px, 3.6vw, 56px) clamp(20px, 3.2vw, 48px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+    }
+
+    .about-block:last-child {
+      border-bottom: none;
+    }
+
+    .about-label {
+      font-size: max(12px, 0.92vw);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: rgba(244, 241, 236, 0.56);
+      margin: 0 0 18px;
+    }
+
+    .about-title {
+      font-family: "Anton", sans-serif;
+      font-weight: 400;
+      font-size: clamp(46px, 5.2vw, 88px);
+      line-height: 0.96;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+      margin: 0 0 24px;
+    }
+
+    .about-lead {
+      margin: 0;
+      font-size: clamp(17px, 1.38vw, 22px);
+      line-height: 1.48;
+      color: rgba(244, 241, 236, 0.88);
+      max-width: 640px;
+    }
+
+    .about-services {
+      display: grid;
+      gap: 24px;
+    }
+
+    .about-service {
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.11);
+    }
+
+    .about-service:first-child {
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .about-service-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      margin: 0 0 8px;
+    }
+
+    .about-service h3 {
+      margin: 0;
+      font-size: clamp(15px, 1.15vw, 18px);
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      color: var(--fg);
+    }
+
+    .about-num {
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(244, 241, 236, 0.48);
+    }
+
+    .about-service p,
+    .about-body {
+      margin: 0;
+      font-size: clamp(14px, 1.08vw, 17px);
+      line-height: 1.5;
+      color: rgba(244, 241, 236, 0.78);
+      max-width: 600px;
+    }
+
+    .about-toolkit {
+      margin: 0;
+      font-size: clamp(15px, 1.18vw, 19px);
+      font-weight: 500;
+      line-height: 1.65;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      color: var(--fg);
+    }
+
+    .about-stage-col {
+      position: relative;
+    }
+
+    .about-stage {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: 100vh;
+      min-height: 540px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 48%, rgba(168, 24, 14, 0.18) 0%, rgba(9, 4, 4, 0) 64%);
+    }
+
+    .about-gl {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      touch-action: pan-y;
+    }
+
+    .about-gl:active {
+      cursor: grabbing;
+    }
+
+    .about-hud {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      right: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: rgba(244, 241, 236, 0.56);
+      pointer-events: none;
+    }
+
+    .about-closing {
+      border-top: 1px solid rgba(255, 255, 255, 0.11);
+      padding: clamp(28px, 3.6vw, 56px) clamp(20px, 3.2vw, 48px);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .about-closing-text {
+      font-family: "Anton", sans-serif;
+      font-weight: 400;
+      font-size: clamp(34px, 4.4vw, 72px);
+      line-height: 1;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .about-top-link {
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      color: var(--fg);
+      text-decoration: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .about-top-link:hover {
+      opacity: 0.55;
+    }
+
+    @media (max-width: 900px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-copy {
+        border-right: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.11);
+        order: 2;
+      }
+
+      .about-stage-col {
+        order: 1;
+      }
+
+      .about-stage {
+        position: relative;
+        height: 440px;
+        min-height: 0;
+      }
+    }
+
+    /* Contact section */
+    .contact {
+      position: relative;
+      width: 100%;
+      border-top: 1px solid rgba(255, 255, 255, 0.11);
+      background: rgba(12, 2, 2, 0.35);
+      color: var(--fg);
+      z-index: 2;
+    }
+
+    .contact-head {
+      padding: clamp(24px, 3vw, 42px) clamp(20px, 3.2vw, 48px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .contact-head .about-label {
+      margin: 0;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      width: 100%;
+    }
+
+    .contact-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 32px;
+      padding: clamp(24px, 3vw, 44px) clamp(20px, 3.2vw, 48px);
+      border-right: 1px solid rgba(255, 255, 255, 0.11);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+      color: inherit;
+      text-decoration: none;
+      transition: background 0.25s ease, opacity 0.25s ease;
+    }
+
+    .contact-card:nth-child(3n) {
+      border-right: none;
+    }
+
+    .contact-card:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .contact-card:hover .contact-value {
+      opacity: 0.7;
+    }
+
+    .contact-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: rgba(244, 241, 236, 0.56);
+    }
+
+    .contact-value {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-family: "Anton", sans-serif;
+      font-weight: 400;
+      font-size: clamp(28px, 2.8vw, 46px);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      transition: opacity 0.25s ease;
+      word-break: break-word;
+    }
+
+    .contact-arrow {
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: clamp(16px, 1.4vw, 22px);
+      font-weight: 400;
+      opacity: 0.6;
+    }
+
+    .contact-foot {
+      padding: 20px clamp(20px, 3.2vw, 48px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      color: rgba(244, 241, 236, 0.56);
+    }
+
+    @media (max-width: 767px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-card {
+        border-right: none;
+        gap: 20px;
+      }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="theme-bg" aria-hidden="true">
+    <img src="assets/hero.jpg" alt="" />
+  </div>
+
+  <section class="intro" id="top">
+    <nav class="nav">
+      <a href="#top">Index</a>
+      <div class="nav-links">
+        <a href="#work">Work</a>
+        <span class="nav-sep" aria-hidden="true">/</span>
+        <a href="#about">About</a>
+        <span class="nav-sep" aria-hidden="true">/</span>
+        <a href="#contact">Contact</a>
+      </div>
+      <a href="#work">2026</a>
+    </nav>
+
+    <div class="intro-bg">
+      <img src="assets/hero.jpg" alt="Krishna portrait" />
+    </div>
+
+    <div class="frame">
+      <div class="line-top">
+        <h1 class="word" data-split aria-label="KRISHNA">KRISHNA</h1>
+      </div>
+      <div class="line-bottom">
+        <p class="word" data-split aria-label="ARCHIVE">ARCHIVE</p>
+        <div class="counter">
+          <span class="counter-inner">(06)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot">
+      <p class="bio">Selected works and visual experiments.</p>
+      <span class="scroll-cue">scroll down</span>
+    </div>
+  </section>
+
+  <section class="reel" id="reel" aria-labelledby="reel-heading">
+    <div class="reel-grid">
+      <div class="reel-copy">
+        <div>
+          <p class="about-label">FEATURED REEL</p>
+          <h2 class="reel-title" id="reel-heading">REEL IN MOTION.</h2>
+        </div>
+        <div class="reel-meta">
+          <span>@edicted18</span>
+          <a class="reel-link" href="https://www.instagram.com/reel/Dd4INxuzh-O/" target="_blank" rel="noopener noreferrer">WATCH ON INSTAGRAM ↗</a>
+        </div>
+      </div>
+
+      <div class="reel-stage">
+        <div class="reel-frame">
+          <iframe
+            src="https://www.instagram.com/reel/Dd4INxuzh-O/embed/"
+            title="Krishna Instagram Reel"
+            frameborder="0"
+            scrolling="no"
+            allowtransparency="true"
+            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+            loading="eager"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="helix">
+    <div class="stage">
+      <div class="view">
+        <canvas class="gl"></canvas>
+      </div>
+
+      <div class="work" id="work"></div>
+    </div>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-heading">
+    <div class="about-grid">
+      <div class="about-copy">
+        <div class="about-block">
+          <p class="about-label">ABOUT KRISHNA</p>
+          <h2 class="about-title" id="about-heading">CREATIVITY MEETS TECHNOLOGY.</h2>
+          <p class="about-lead">
+            I'm Krishna, a digital creator passionate about visual storytelling, motion design, and AI-powered creativity. I combine design, editing, and emerging technologies to turn ideas into engaging digital experiences.
+          </p>
+        </div>
+
+        <div class="about-block">
+          <p class="about-label">WHAT I DO</p>
+          <div class="about-services">
+            <div class="about-service">
+              <div class="about-service-head">
+                <h3>MOTION DESIGN &amp; VIDEO EDITING</h3>
+                <span class="about-num">01</span>
+              </div>
+              <p>Creating cinematic visuals, motion graphics, and engaging edits using After Effects and Premiere Pro.</p>
+            </div>
+            <div class="about-service">
+              <div class="about-service-head">
+                <h3>VISUAL DESIGN</h3>
+                <span class="about-num">02</span>
+              </div>
+              <p>Crafting creative compositions, thumbnails, and digital artwork with Photoshop.</p>
+            </div>
+            <div class="about-service">
+              <div class="about-service-head">
+                <h3>AI &amp; CREATIVE DEVELOPMENT</h3>
+                <span class="about-num">03</span>
+              </div>
+              <p>Exploring advanced AI tools like Antigravity and Claude, experimenting with AI-powered coding, automation, and open-source GitHub repositories.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-block">
+          <p class="about-label">MY TOOLKIT</p>
+          <p class="about-toolkit">After Effects / Premiere Pro / Photoshop / Antigravity / Claude / AI Tools / GitHub</p>
+        </div>
+
+        <div class="about-block">
+          <p class="about-label">MY APPROACH</p>
+          <p class="about-body">
+            Driven by curiosity and experimentation, I blend creativity with technology to push visual boundaries and create distinctive digital experiences.
+          </p>
+        </div>
+      </div>
+
+      <div class="about-stage-col">
+        <div class="about-stage">
+          <canvas class="about-gl"></canvas>
+          <div class="about-hud">
+            <span class="about-status">LOADING 3D OBJECT...</span>
+            <span>DRAG TO ORBIT</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-closing">
+      <p class="about-closing-text">ALWAYS CREATING. ALWAYS EVOLVING.</p>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-heading">
+    <div class="contact-head">
+      <p class="about-label" id="contact-heading">CONTACT</p>
+    </div>
+
+    <div class="contact-grid">
+      <a class="contact-card" href="https://www.instagram.com/edicted18/" target="_blank" rel="noopener noreferrer">
+        <div class="contact-meta">
+          <span>INSTAGRAM</span>
+          <span>01</span>
+        </div>
+        <div class="contact-value">
+          <span>edicted18</span>
+          <span class="contact-arrow" aria-hidden="true">↗</span>
+        </div>
+      </a>
+
+      <a class="contact-card" href="https://x.com/krsnabgl18" target="_blank" rel="noopener noreferrer">
+        <div class="contact-meta">
+          <span>X</span>
+          <span>02</span>
+        </div>
+        <div class="contact-value">
+          <span>krsnabgl18</span>
+          <span class="contact-arrow" aria-hidden="true">↗</span>
+        </div>
+      </a>
+
+      <a class="contact-card" href="tel:9584813219">
+        <div class="contact-meta">
+          <span>CONTACT NUMBER</span>
+          <span>03</span>
+        </div>
+        <div class="contact-value">
+          <span>9584813219</span>
+          <span class="contact-arrow" aria-hidden="true">↗</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="contact-foot">
+      <span>KRISHNA ARCHIVE</span>
+      <a class="about-top-link" href="#top">BACK TO TOP ↑</a>
+    </div>
+  </section>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script type="module">
+    import * as THREE from "three";
+    import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+    import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
+    import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+    import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+    const PROJECTS = [
+      { title: "Less Stress", src: "assets/projects/1.jpg" },
+      { title: "Brutalism", src: "assets/projects/2.jpg" },
+      { title: "Portfolio", src: "assets/projects/3.jpg" },
+      { title: "Blood & Tears", src: "assets/projects/4.jpg" },
+      { title: "Iktara", src: "assets/projects/5.jpg" },
+      { title: "Alexander the Great", src: "assets/projects/6.jpg" },
+    ];
+
+    // 12 ribbon cards (2 cycles of the 6 projects) wrap 360deg around the hero centerpiece
+    const HELIX_ITEMS = [...PROJECTS, ...PROJECTS];
+
+    // Split headline words into per-character aria-hidden spans
+    document.querySelectorAll("[data-split]").forEach((el) => {
+      const text = el.textContent.trim();
+      el.setAttribute("aria-label", text);
+      el.textContent = "";
+      for (const ch of text) {
+        const span = document.createElement("span");
+        span.className = "ch";
+        span.setAttribute("aria-hidden", "true");
+        span.textContent = ch;
+        el.appendChild(span);
+      }
+    });
+
+    // Build real DOM project grid (6 cards)
+    const work = document.querySelector(".work");
+    PROJECTS.forEach((proj, idx) => {
+      const cell = document.createElement("article");
+      cell.className = "cell";
+      cell.innerHTML = `
+        <div class="cell-in">
+          <div class="cell-img">
+            <img class="cell-bg" src="${proj.src}" alt="" aria-hidden="true" loading="eager" decoding="async" />
+            <img class="cell-fg" src="${proj.src}" alt="${proj.title}" loading="eager" decoding="async" />
+          </div>
+          <div class="cell-cap">
+            <span>${proj.title}</span>
+            <span>${idx + 1}/6</span>
+          </div>
+        </div>
+      `;
+      work.appendChild(cell);
+    });
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    initAboutModel(reducedMotion);
+    if (reducedMotion) {
+      document.documentElement.classList.remove("will-animate");
+    } else {
+      initExperience();
+    }
+
+    function initAboutModel(isReduced) {
+      const aboutSection = document.querySelector(".about");
+      const aboutStage = document.querySelector(".about-stage");
+      const aboutCanvas = document.querySelector(".about-gl");
+      const aboutStatus = document.querySelector(".about-status");
+      if (!aboutSection || !aboutStage || !aboutCanvas) return;
+
+      const aboutRenderer = new THREE.WebGLRenderer({ canvas: aboutCanvas, alpha: true, antialias: true });
+      aboutRenderer.setClearAlpha(0);
+      aboutRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      aboutRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+      aboutRenderer.toneMappingExposure = 1.1;
+
+      const aboutScene = new THREE.Scene();
+      const pmrem = new THREE.PMREMGenerator(aboutRenderer);
+      const roomEnv = new RoomEnvironment();
+      aboutScene.environment = pmrem.fromScene(roomEnv, 0.04).texture;
+      aboutScene.environmentIntensity = 0.85;
+      roomEnv.dispose();
+      pmrem.dispose();
+
+      const keyLight = new THREE.DirectionalLight(0xfff1e6, 2.2);
+      keyLight.position.set(3, 4, 4);
+      aboutScene.add(keyLight);
+
+      const rimLight = new THREE.DirectionalLight(0xd9261c, 3.2);
+      rimLight.position.set(-4, 2, -3);
+      aboutScene.add(rimLight);
+
+      const fillLight = new THREE.DirectionalLight(0x8fa6c9, 0.75);
+      fillLight.position.set(-3, -2, 3);
+      aboutScene.add(fillLight);
+
+      const aboutCamera = new THREE.PerspectiveCamera(38, 1, 0.1, 50);
+      aboutCamera.position.set(0, 0.15, 4.2);
+
+      const controls = new OrbitControls(aboutCamera, aboutCanvas);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.06;
+      controls.enableZoom = false;
+      controls.enablePan = false;
+      controls.autoRotate = !isReduced;
+      controls.autoRotateSpeed = 1.35;
+
+      function resizeAbout() {
+        const w = aboutStage.clientWidth || 1;
+        const h = aboutStage.clientHeight || 1;
+        aboutRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        aboutRenderer.setSize(w, h, false);
+        aboutCamera.aspect = w / h;
+        aboutCamera.updateProjectionMatrix();
+      }
+
+      resizeAbout();
+      new ResizeObserver(resizeAbout).observe(aboutStage);
+
+      const pivot = new THREE.Group();
+      aboutScene.add(pivot);
+
+      const loader = new GLTFLoader();
+      loader.setMeshoptDecoder(MeshoptDecoder);
+      loader.load(
+        "assets/model.glb",
+        (gltf) => {
+          const model = gltf.scene;
+          const box = new THREE.Box3().setFromObject(model);
+          const center = box.getCenter(new THREE.Vector3());
+          const size = box.getSize(new THREE.Vector3());
+          const maxDim = Math.max(size.x, size.y, size.z) || 1;
+          const scale = 2.35 / maxDim;
+          model.scale.setScalar(scale);
+          model.position.copy(center).multiplyScalar(-scale);
+          pivot.add(model);
+          if (aboutStatus) aboutStatus.textContent = "3D OBJECT READY";
+        },
+        (xhr) => {
+          if (aboutStatus && xhr.total > 0) {
+            const pct = Math.min(100, Math.round((xhr.loaded / xhr.total) * 100));
+            aboutStatus.textContent = `LOADING 3D OBJECT — ${pct}%`;
+          }
+        },
+        (err) => {
+          console.error("Failed to load GLB model:", err);
+          if (aboutStatus) aboutStatus.textContent = "3D LOAD ERROR";
+        }
+      );
+
+      // Smooth anchor links for Index / About / Contact / Back to Top
+      const contactSection = document.querySelector(".contact");
+      document.querySelectorAll('a[href="#top"], a[href="#about"], a[href="#contact"]').forEach((link) => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          const href = link.getAttribute("href");
+          const behavior = isReduced ? "auto" : "smooth";
+          if (href === "#top") {
+            window.scrollTo({ top: 0, behavior });
+          } else if (href === "#contact" && contactSection) {
+            contactSection.scrollIntoView({ behavior });
+          } else {
+            aboutSection.scrollIntoView({ behavior });
+          }
+        });
+      });
+
+      let aboutVisible = false;
+      const aboutIo = new IntersectionObserver(
+        (entries) => {
+          aboutVisible = entries[0].isIntersecting;
+        },
+        { rootMargin: "100% 0px" }
+      );
+      aboutIo.observe(aboutSection);
+
+      let elapsed = 0;
+      let lastTs = performance.now();
+      function renderAbout(now) {
+        requestAnimationFrame(renderAbout);
+        const dt = Math.min((now - lastTs) / 1000, 0.05);
+        lastTs = now;
+        if (!aboutVisible) return;
+
+        if (!isReduced) {
+          elapsed += dt;
+          pivot.position.y = Math.sin(elapsed * 1.1) * 0.06;
+        }
+        controls.update();
+        aboutRenderer.render(aboutScene, aboutCamera);
+      }
+      requestAnimationFrame(renderAbout);
+
+      if (!isReduced && window.gsap && window.ScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.from(".about-block", {
+          y: 26,
+          opacity: 0,
+          duration: 0.85,
+          stagger: 0.12,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: aboutSection,
+            start: "top 80%",
+            once: true,
+          },
+        });
+      }
+    }
+
+    function initExperience() {
+      gsap.registerPlugin(ScrollTrigger);
+
+      const introSection = document.querySelector(".intro");
+      const introBg = document.querySelector(".intro-bg");
+      const section = document.querySelector(".helix");
+      const stage = document.querySelector(".stage");
+      const canvas = document.querySelector(".gl");
+      const nav = document.querySelector(".nav");
+      const foot = document.querySelector(".foot");
+      const bio = document.querySelector(".bio");
+      const scrollCue = document.querySelector(".scroll-cue");
+      const lineTop = document.querySelector(".line-top");
+      const lineBottom = document.querySelector(".line-bottom");
+      const counter = document.querySelector(".counter");
+      const chars = document.querySelectorAll(".ch");
+      const cellImgs = Array.from(document.querySelectorAll(".cell-img"));
+
+      const clamp = (min, max, val) => Math.max(min, Math.min(max, val));
+      const lerp = (a, b, t) => a + (b - a) * t;
+
+      // 2. Intro timeline
+      gsap.set(introBg, { opacity: 0, scale: 1.05 });
+      gsap.set(chars, { yPercent: 40, opacity: 0, filter: "blur(12px)" });
+      gsap.set([nav, foot, counter], { opacity: 0, y: 8 });
+      document.documentElement.classList.remove("will-animate");
+
+      const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
+      intro
+        .to(introBg, { opacity: 1, scale: 1, duration: 1.25, ease: "expo.out", clearProps: "transform" }, 0)
+        .to(
+          chars,
+          {
+            yPercent: 0,
+            opacity: 1,
+            filter: "blur(0px)",
+            duration: 1.1,
+            stagger: 0.05,
+            clearProps: "filter,transform",
+          },
+          0.1
+        )
+        .to(
+          [nav, foot, counter],
+          { opacity: 1, y: 0, duration: 0.9, stagger: 0.08, clearProps: "transform" },
+          0.5
+        );
+
+      // Intro headline parting as visitor scrolls out of the intro into the Reel section
+      const partTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: introSection,
+          start: "top top",
+          end: "bottom top",
+          scrub: 0.6,
+          invalidateOnRefresh: true,
+        },
+      });
+
+      partTl
+        .to(lineTop, { x: () => innerWidth * 0.55, ease: "none", duration: 1 }, 0)
+        .to(lineBottom, { x: () => -innerWidth * 0.55, ease: "none", duration: 1 }, 0)
+        .to(scrollCue, { opacity: 0, ease: "none", duration: 0.2 }, 0)
+        .to(bio, { opacity: 0, y: 24, ease: "none", duration: 0.35 }, 0);
+
+      // 3. Scroll engine for Helix sliders + grid
+      const PIN_VH = (w) => (w < 768 ? 2.5 : 6);
+      const pinLen = () => innerHeight * PIN_VH(innerWidth);
+      const getGridTop = () => (innerWidth < 768 ? innerHeight * 0.24 : innerHeight * (300 / 825));
+
+      const progress = { value: 0 };
+
+      function layoutSection() {
+        const gridTop = getGridTop();
+        work.style.top = gridTop + "px";
+        const stageH = Math.max(innerHeight, gridTop + work.offsetHeight + innerWidth * (50 / 1440));
+        stage.style.setProperty("--stage-h", stageH + "px");
+        section.style.height = pinLen() + stageH + "px";
+      }
+
+      layoutSection();
+
+      ScrollTrigger.create({
+        trigger: section,
+        start: "top top",
+        end: () => "+=" + pinLen(),
+        pin: stage,
+        pinSpacing: false,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+        onUpdate: (st) => {
+          progress.value = st.progress;
+        },
+      });
+
+      // Nav Work shortcut scrolls smoothly to the landed grid
+      document.querySelectorAll('.nav a[href="#work"]').forEach((workLink) => {
+        workLink.addEventListener("click", (e) => {
+          e.preventDefault();
+          const targetY = section.offsetTop + pinLen();
+          window.scrollTo({ top: targetY, behavior: "smooth" });
+        });
+      });
+
+      document.fonts?.ready.then(() => {
+        layoutSection();
+        ScrollTrigger.refresh();
+      });
+
+      // 4. Three.js scene setup
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setClearAlpha(0);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(innerWidth, innerHeight, false);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.12;
+
+      const camDist = (w) => (w < 768 ? 28 : w < 1200 ? 24 : 22);
+      const camFov = (w) => (w < 768 ? 58 : w < 1200 ? 54 : 52);
+
+      const scene = new THREE.Scene();
+      const helixPmrem = new THREE.PMREMGenerator(renderer);
+      const helixRoomEnv = new RoomEnvironment();
+      scene.environment = helixPmrem.fromScene(helixRoomEnv, 0.04).texture;
+      scene.environmentIntensity = 0.9;
+      helixRoomEnv.dispose();
+      helixPmrem.dispose();
+
+      const helixKey = new THREE.DirectionalLight(0xfff1e6, 2.2);
+      helixKey.position.set(8, 10, 12);
+      scene.add(helixKey);
+
+      const helixRim = new THREE.DirectionalLight(0xd9261c, 3.2);
+      helixRim.position.set(-10, 4, -8);
+      scene.add(helixRim);
+
+      const helixFill = new THREE.DirectionalLight(0x8fa6c9, 0.75);
+      helixFill.position.set(-8, -6, 8);
+      scene.add(helixFill);
+
+      const camera = new THREE.PerspectiveCamera(camFov(innerWidth), innerWidth / innerHeight, 0.1, 200);
+      camera.position.set(0, 0, camDist(innerWidth));
+      camera.lookAt(0, 0, 0);
+
+      const bgColor = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() || "#0c0202";
+
+      // Center 3D GLB model surrounded by the orbiting helix sliders
+      const helixPivot = new THREE.Group();
+      scene.add(helixPivot);
+      const helixModelMeshes = [];
+      const helixModelMats = [];
+
+      const helixGltfLoader = new GLTFLoader();
+      helixGltfLoader.setMeshoptDecoder(MeshoptDecoder);
+      helixGltfLoader.load(
+        "assets/helix-model.glb",
+        (gltf) => {
+          const model = gltf.scene;
+          const box = new THREE.Box3().setFromObject(model);
+          const center = box.getCenter(new THREE.Vector3());
+          const size = box.getSize(new THREE.Vector3());
+          const maxDim = Math.max(size.x, size.y, size.z) || 1;
+          const scale = 11.5 / maxDim;
+          model.scale.setScalar(scale);
+          model.position.copy(center).multiplyScalar(-scale);
+
+          const seenMats = new Set();
+          model.traverse((child) => {
+            if (child.isMesh) {
+              helixModelMeshes.push(child);
+              const mats = Array.isArray(child.material) ? child.material : [child.material];
+              mats.forEach((mat) => {
+                if (mat && !seenMats.has(mat)) {
+                  seenMats.add(mat);
+                  helixModelMats.push({
+                    mat,
+                    origTransparent: mat.transparent,
+                    origOpacity: mat.opacity,
+                  });
+                }
+              });
+            }
+          });
+          helixPivot.add(model);
+        },
+        undefined,
+        (err) => {
+          console.error("Failed to load helix GLB model:", err);
+        }
+      );
+
+      // Ambient-backed full poster CanvasTextures (1024 x 899) so vertical, square, and landscape designs remain uncropped
+      const CARD_ASPECT = 360 / 410;
+      const TEX_W = 1024;
+      const TEX_H = Math.round(1024 * CARD_ASPECT); // 899
+
+      const textures = PROJECTS.map((proj) => {
+        const cvs = document.createElement("canvas");
+        cvs.width = TEX_W;
+        cvs.height = TEX_H;
+        const ctx = cvs.getContext("2d");
+        ctx.fillStyle = bgColor;
+        ctx.fillRect(0, 0, TEX_W, TEX_H);
+
+        const tex = new THREE.CanvasTexture(cvs);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.minFilter = THREE.LinearFilter;
+        tex.magFilter = THREE.LinearFilter;
+        tex.generateMipmaps = false;
+        tex.anisotropy = 4;
+
+        const img = new Image();
+        img.decoding = "async";
+        img.onload = () => {
+          const imgRatio = img.naturalWidth / img.naturalHeight;
+          const boxRatio = TEX_W / TEX_H;
+
+          // Blurred, darkened cover backdrop matching DOM .cell-bg
+          let sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight;
+          if (imgRatio > boxRatio) {
+            sw = img.naturalHeight * boxRatio;
+            sx = (img.naturalWidth - sw) * 0.5;
+          } else {
+            sh = img.naturalWidth / boxRatio;
+            sy = (img.naturalHeight - sh) * 0.5;
+          }
+          ctx.save();
+          ctx.fillStyle = bgColor;
+          ctx.fillRect(0, 0, TEX_W, TEX_H);
+          ctx.filter = "blur(28px) brightness(0.34) saturate(1.15)";
+          const pad = TEX_W * 0.08;
+          ctx.drawImage(img, sx, sy, sw, sh, -pad, -pad, TEX_W + pad * 2, TEX_H + pad * 2);
+          ctx.restore();
+          ctx.fillStyle = "rgba(12, 2, 2, 0.42)";
+          ctx.fillRect(0, 0, TEX_W, TEX_H);
+
+          // Centered uncropped poster (contain 94%) matching DOM .cell-fg
+          const maxW = TEX_W * 0.94;
+          const maxH = TEX_H * 0.94;
+          let dw = maxW;
+          let dh = dw / imgRatio;
+          if (dh > maxH) {
+            dh = maxH;
+            dw = dh * imgRatio;
+          }
+          const dx = (TEX_W - dw) * 0.5;
+          const dy = (TEX_H - dh) * 0.5;
+
+          ctx.save();
+          ctx.shadowColor = "rgba(0, 0, 0, 0.65)";
+          ctx.shadowBlur = 28;
+          ctx.shadowOffsetY = 10;
+          ctx.drawImage(img, dx, dy, dw, dh);
+          ctx.restore();
+
+          tex.needsUpdate = true;
+        };
+        img.src = proj.src;
+        return tex;
+      });
+
+      // Helix curve constants
+      const R = 12;
+      const TURNS = 2;
+      const PITCH = 28 / (2 * Math.PI * TURNS);
+      const BUMP_AT = 2 * Math.PI;
+      const SEG = Math.sqrt(R * R + PITCH * PITCH);
+      const LEN = 2 * Math.PI * TURNS * SEG;
+
+      const helixY = (a) => {
+        const t = (a - BUMP_AT) / 2;
+        return -16 + a * PITCH - 2.5 * Math.exp(-t * t);
+      };
+      const dY = (a) => {
+        const t = (a - BUMP_AT) / 2;
+        return (-2 * t * 2.5 * Math.exp(-t * t)) / 2;
+      };
+
+      const ASPECT = CARD_ASPECT;
+      const CARD_W = 5.8;
+      const CARD_H = ASPECT * CARD_W;
+      const SPACING = 6.2;
+      const RIBBON_END = 400 / 600;
+      const EXTRA = (HELIX_ITEMS.length - 9) * SPACING;
+
+      const ribbonVertShader = /* glsl */ `
+        varying vec2 vUv;
+        varying float vFacing;
+        void main() {
+          vUv = uv;
+          vec3 radial = normalize(vec3(position.x, 0.0, position.z));
+          vec3 toCam = normalize(cameraPosition - position);
+          vFacing = dot(radial, toCam);
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `;
+
+      const ribbonFragShader = /* glsl */ `
+        uniform sampler2D uMap;
+        uniform float uOpacity;
+        varying vec2 vUv;
+        varying float vFacing;
+        void main() {
+          if (uOpacity <= 0.001) discard;
+          vec2 uv = vFacing >= 0.0 ? vUv : vec2(1.0 - vUv.x, vUv.y);
+          vec4 tex = texture2D(uMap, uv);
+          gl_FragColor = vec4(tex.rgb, tex.a * uOpacity);
+          #include <colorspace_fragment>
+        }
+      `;
+
+      const ribbonCards = HELIX_ITEMS.map((_, i) => {
+        const geo = new THREE.PlaneGeometry(1, 1, 116, 1);
+        const uvAttr = geo.attributes.uv;
+        for (let row = 0; row < 2; row++) {
+          const r = 1 - row;
+          for (let k = 0; k <= 116; k++) {
+            const t = k / 116;
+            const idx = row * 117 + k;
+            uvAttr.setXY(idx, 1 - t, r);
+          }
+        }
+        uvAttr.needsUpdate = true;
+
+        const mat = new THREE.ShaderMaterial({
+          vertexShader: ribbonVertShader,
+          fragmentShader: ribbonFragShader,
+          uniforms: {
+            uMap: { value: textures[i % PROJECTS.length] },
+            uOpacity: { value: 1.0 },
+          },
+          side: THREE.DoubleSide,
+          transparent: true,
+          depthWrite: true,
+        });
+
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.frustumCulled = false;
+        mesh.visible = false;
+        mesh.renderOrder = 1;
+        scene.add(mesh);
+
+        return { mesh, geo, mat, scale: 1 };
+      });
+
+      function updateRibbonGeometry(geo, pos, scale) {
+        const w = CARD_W * scale;
+        const h = CARD_H * scale;
+        const start = pos + 2.9 - w * 0.5;
+        const posAttr = geo.attributes.position;
+        const arr = posAttr.array;
+
+        for (let k = 0; k <= 116; k++) {
+          const t = k / 116;
+          const a = (start + t * w) / SEG;
+          const cosA = Math.cos(a);
+          const sinA = Math.sin(a);
+
+          const cx = R * cosA;
+          const cy = helixY(a);
+          const cz = R * sinA;
+
+          let tx = -R * sinA;
+          let ty = PITCH - dY(a);
+          let tz = R * cosA;
+          const tLen = Math.hypot(tx, ty, tz) || 1;
+          tx /= tLen;
+          ty /= tLen;
+          tz /= tLen;
+
+          let nx = ty * sinA;
+          let ny = tz * cosA - tx * sinA;
+          let nz = -ty * cosA;
+          const nLen1 = Math.hypot(nx, ny, nz) || 1;
+          nx /= nLen1;
+          ny /= nLen1;
+          nz /= nLen1;
+
+          ny += 0.6;
+          const nLen2 = Math.hypot(nx, ny, nz) || 1;
+          nx /= nLen2;
+          ny /= nLen2;
+          nz /= nLen2;
+
+          const halfH = h * 0.5;
+          const topIdx = k * 3;
+          const botIdx = (117 + k) * 3;
+
+          arr[topIdx] = cx + nx * halfH;
+          arr[topIdx + 1] = cy + ny * halfH;
+          arr[topIdx + 2] = cz + nz * halfH;
+
+          arr[botIdx] = cx - nx * halfH;
+          arr[botIdx + 1] = cy - ny * halfH;
+          arr[botIdx + 2] = cz - nz * halfH;
+        }
+
+        posAttr.needsUpdate = true;
+        geo.computeBoundingSphere();
+      }
+
+      // 5. Grid flying cards
+      const GRID_FROM = ((0.5 * LEN + 55.4 + 10) / (LEN + 55.4)) * RIBBON_END;
+
+      const gridVertShader = /* glsl */ `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `;
+
+      const gridFragShader = /* glsl */ `
+        uniform sampler2D uMap;
+        uniform float uOpacity;
+        uniform vec2 uSize;
+        uniform float uRadius;
+        varying vec2 vUv;
+
+        float sdRoundedBox(vec2 p, vec2 b, float r) {
+          vec2 q = abs(p) - b + r;
+          return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
+        }
+
+        void main() {
+          if (uOpacity <= 0.001) discard;
+          vec2 p = (vUv - 0.5) * uSize;
+          float d = sdRoundedBox(p, uSize * 0.5, uRadius);
+          if (d > 0.0) discard;
+          vec4 tex = texture2D(uMap, vUv);
+          gl_FragColor = vec4(tex.rgb, tex.a * uOpacity);
+          #include <colorspace_fragment>
+        }
+      `;
+
+      const gridCards = cellImgs.map((_, i) => {
+        const mat = new THREE.ShaderMaterial({
+          vertexShader: gridVertShader,
+          fragmentShader: gridFragShader,
+          uniforms: {
+            uMap: { value: textures[i] },
+            uOpacity: { value: 1.0 },
+            uSize: { value: new THREE.Vector2(1, 1) },
+            uRadius: { value: 0.1 },
+          },
+          transparent: true,
+          depthWrite: false,
+        });
+
+        const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1, 20, 12), mat);
+        mesh.visible = false;
+        mesh.renderOrder = 2;
+        scene.add(mesh);
+
+        return {
+          mesh,
+          mat,
+          cw: 1,
+          ch: 1,
+          slotX: 0,
+          slotY: 0,
+          entryX: 0,
+          entryY: 0,
+          col: 0,
+          cols: 3,
+          waveAmt: 0,
+          flat: true,
+        };
+      });
+
+      function rebuildGridCards() {
+        const fov = camFov(innerWidth);
+        const dist = camDist(innerWidth);
+        const ppu = innerHeight / (2 * Math.tan((fov * Math.PI) / 360) * dist);
+        const halfH = Math.tan((fov * Math.PI) / 360) * dist;
+        const halfW = (innerWidth / innerHeight) * halfH;
+        const cols = innerWidth < 768 ? 2 : 3;
+        const stageRect = stage.getBoundingClientRect();
+
+        gridCards.forEach((card, i) => {
+          const el = cellImgs[i];
+          const rect = el.getBoundingClientRect();
+          const cx = rect.left - stageRect.left + rect.width * 0.5;
+          const cy = rect.top - stageRect.top + rect.height * 0.5;
+
+          const CW = rect.width / ppu;
+          const CH = rect.height / ppu;
+          const slotX = (cx - innerWidth * 0.5) / ppu;
+          const slotY = (innerHeight * 0.5 - cy) / ppu;
+
+          const col = i % cols;
+          const row = Math.floor(i / cols);
+
+          let entryX = slotX;
+          let entryY = slotY;
+          if (cols === 3) {
+            if (col === 0) {
+              entryX = -halfW - 2 * CW;
+            } else if (col === 2) {
+              entryX = halfW + 2 * CW;
+            } else {
+              entryY = row === 0 ? halfH + 2 * CH : slotY - 2 * halfH;
+            }
+          } else {
+            entryX = col === 0 ? -halfW - 2 * CW : halfW + 2 * CW;
+          }
+
+          card.mesh.geometry.dispose();
+          const geo = new THREE.PlaneGeometry(CW, CH, 20, 12);
+          card.mesh.geometry = geo;
+          card.cw = CW;
+          card.ch = CH;
+          card.slotX = slotX;
+          card.slotY = slotY;
+          card.entryX = entryX;
+          card.entryY = entryY;
+          card.col = col;
+          card.cols = cols;
+          card.flat = true;
+
+          const radiusPx = parseFloat(getComputedStyle(el).borderRadius) || 6;
+          card.mat.uniforms.uSize.value.set(CW, CH);
+          card.mat.uniforms.uRadius.value = radiusPx / ppu;
+        });
+      }
+
+      rebuildGridCards();
+
+      // Pointer / hover state for helix ribbons
+      const pointer = new THREE.Vector2(-99, -99);
+      const raycaster = new THREE.Raycaster();
+      let pointerActive = false;
+
+      window.addEventListener("pointermove", (e) => {
+        pointer.x = (e.clientX / innerWidth) * 2 - 1;
+        pointer.y = -(e.clientY / innerHeight) * 2 + 1;
+        pointerActive = true;
+      }, { passive: true });
+
+      window.addEventListener("pointerleave", () => {
+        pointerActive = false;
+      });
+
+      // Resize handler + ResizeObserver
+      let lastW = innerWidth;
+      let lastH = innerHeight;
+      let lastWorkH = work.offsetHeight;
+
+      function syncLayout() {
+        const w = innerWidth;
+        const h = innerHeight;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(w, h, false);
+        camera.fov = camFov(w);
+        camera.aspect = w / h;
+        camera.position.set(0, 0, camDist(w));
+        camera.lookAt(0, 0, 0);
+        camera.updateProjectionMatrix();
+
+        layoutSection();
+        ScrollTrigger.refresh();
+        rebuildGridCards();
+        lastW = w;
+        lastH = h;
+        lastWorkH = work.offsetHeight;
+      }
+
+      window.addEventListener("resize", syncLayout);
+
+      const ro = new ResizeObserver(() => {
+        if (innerWidth !== lastW || innerHeight !== lastH || work.offsetHeight !== lastWorkH) {
+          syncLayout();
+        }
+      });
+      ro.observe(work);
+
+      // IntersectionObserver gates rendering when section is off-screen
+      let isInView = true;
+      const io = new IntersectionObserver(
+        (entries) => {
+          isInView = entries[0].isIntersecting;
+        },
+        { rootMargin: "100% 0px" }
+      );
+      io.observe(section);
+
+      // Single rAF loop via gsap.ticker
+      let waveT = 0;
+      let modelTime = 0;
+
+      function tick(time, deltaTime) {
+        if (!isInView) return;
+
+        const dt = Math.min(deltaTime / 1000, 0.05);
+        modelTime += dt;
+        const p = progress.value;
+
+        // Grid progress & handover
+        const g = clamp(0, 1, (p - GRID_FROM) / (1 - GRID_FROM));
+        const lines = clamp(0, 1, (g - 0.5) / 0.35);
+        const rawDom = clamp(0, 1, (g - 0.9) / 0.1);
+        const dom = rawDom >= 0.999 ? 1 : rawDom;
+
+        // Center 3D GLB model inside the R=12 helix (rotates gently while sliders orbit around it, fades as grid arrives)
+        const modelFade = 1 - clamp(0, 1, g / 0.30);
+        helixPivot.visible = modelFade > 0.01;
+        if (helixPivot.visible) {
+          helixPivot.rotation.y = modelTime * 0.45 + p * Math.PI * 1.5;
+          helixPivot.position.y = Math.sin(modelTime * 1.1) * 0.25;
+          helixPivot.scale.setScalar(lerp(0.75, 1, modelFade));
+          for (let m = 0; m < helixModelMats.length; m++) {
+            const entry = helixModelMats[m];
+            if (modelFade < 0.99) {
+              entry.mat.transparent = true;
+              entry.mat.opacity = entry.origOpacity * modelFade;
+              entry.mat.depthWrite = false;
+            } else {
+              entry.mat.transparent = entry.origTransparent;
+              entry.mat.opacity = entry.origOpacity;
+              entry.mat.depthWrite = !entry.origTransparent;
+            }
+          }
+        }
+
+        // Helix update
+        const r = Math.min(1, p / RIBBON_END);
+        const lead = r * (LEN + 55.4 + EXTRA) - 55.4 - EXTRA + 25;
+
+        const visibleMeshes = [];
+        for (let i = 0; i < ribbonCards.length; i++) {
+          const card = ribbonCards[i];
+          const pos = lead + SPACING * i;
+          const show = r < 1 && pos > 0 && pos < LEN;
+          card.mesh.visible = show;
+          if (show) {
+            visibleMeshes.push(card.mesh);
+          }
+        }
+
+        let hoveredMesh = null;
+        if (pointerActive && visibleMeshes.length > 0 && p < RIBBON_END) {
+          raycaster.setFromCamera(pointer, camera);
+          const targets =
+            helixPivot.visible && helixModelMeshes.length > 0
+              ? [...visibleMeshes, ...helixModelMeshes]
+              : visibleMeshes;
+          const hits = raycaster.intersectObjects(targets, false);
+          if (hits.length > 0 && visibleMeshes.includes(hits[0].object)) {
+            hoveredMesh = hits[0].object;
+          }
+        }
+
+        const easeK = 1 - Math.pow(0.001, dt);
+        for (let i = 0; i < ribbonCards.length; i++) {
+          const card = ribbonCards[i];
+          const targetScale = card.mesh === hoveredMesh ? 1.12 : 1;
+          card.scale += (targetScale - card.scale) * easeK;
+          if (card.mesh.visible) {
+            const pos = lead + SPACING * i;
+            updateRibbonGeometry(card.geo, pos, card.scale);
+          }
+        }
+
+        work.style.setProperty("--line", lines.toFixed(4));
+        work.style.setProperty("--dom", dom.toFixed(4));
+        canvas.style.pointerEvents = dom >= 1 ? "none" : "auto";
+        canvas.style.cursor = hoveredMesh && dom < 1 ? "pointer" : "";
+
+        waveT += 1.08 * dt;
+        const cardOpacity = 1 - dom;
+        const showGridCards = g > 0 && dom < 1;
+
+        for (let i = 0; i < gridCards.length; i++) {
+          const card = gridCards[i];
+          const n = clamp(0, 1, (g - 0.08 * i) / 0.4);
+          const e = 1 - Math.pow(1 - n, 3);
+
+          const isFlying = n > 0 && n < 1;
+          if (isFlying) {
+            card.waveAmt = Math.min(1, card.waveAmt + 1.8 * dt);
+          } else {
+            card.waveAmt = Math.max(0, card.waveAmt - 0.72 * dt);
+          }
+
+          card.mesh.visible = showGridCards && n > 0;
+          if (!card.mesh.visible) continue;
+
+          card.mesh.position.x = lerp(card.entryX, card.slotX, e);
+          card.mesh.position.y = lerp(card.entryY, card.slotY, e);
+          card.mat.uniforms.uOpacity.value = cardOpacity;
+
+          const posAttr = card.mesh.geometry.attributes.position;
+          const uvAttr = card.mesh.geometry.attributes.uv;
+          const arr = posAttr.array;
+
+          if (card.waveAmt > 0.0005) {
+            card.flat = false;
+            const isMiddle = card.cols === 3 && card.col === 1;
+            const isRight = card.col === card.cols - 1;
+
+            for (let vIdx = 0; vIdx < posAttr.count; vIdx++) {
+              const u = uvAttr.getX(vIdx);
+              const v = uvAttr.getY(vIdx);
+              const down = 1 - v;
+              let s;
+              if (isMiddle) {
+                s = down;
+              } else {
+                const across = isRight ? u : 1 - u;
+                s = (across + down) * 0.5;
+              }
+              const z = card.waveAmt * s * Math.sin(s * Math.PI * 0.9 - 2 * waveT) * card.cw * 0.12;
+              arr[vIdx * 3 + 2] = z;
+            }
+            posAttr.needsUpdate = true;
+          } else if (!card.flat) {
+            for (let vIdx = 0; vIdx < posAttr.count; vIdx++) {
+              arr[vIdx * 3 + 2] = 0;
+            }
+            posAttr.needsUpdate = true;
+            card.flat = true;
+          }
+        }
+
+        renderer.render(scene, camera);
+      }
+
+      gsap.ticker.add(tick);
+    }
+  </script>
+</body>
+</html>
