@@ -96,9 +96,42 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 42%;
-      transform: scale(1.08);
+      object-position: center 40%;
       display: block;
+    }
+
+    @media (max-width: 767px), (max-aspect-ratio: 11/10) {
+      .intro-bg {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .intro-bg img {
+        width: 100%;
+        height: clamp(240px, 42svh, 460px);
+        max-height: 88vw;
+        object-fit: cover;
+        object-position: center 38%;
+        -webkit-mask-image: linear-gradient(
+          to bottom,
+          transparent 0%,
+          rgba(0, 0, 0, 0.45) 14%,
+          #000 32%,
+          #000 72%,
+          rgba(0, 0, 0, 0.45) 88%,
+          transparent 100%
+        );
+        mask-image: linear-gradient(
+          to bottom,
+          transparent 0%,
+          rgba(0, 0, 0, 0.45) 14%,
+          #000 32%,
+          #000 72%,
+          rgba(0, 0, 0, 0.45) 88%,
+          transparent 100%
+        );
+      }
     }
 
     .intro-bg::after {
@@ -438,7 +471,7 @@
       .line-top {
         left: 0;
         right: 0;
-        top: 12%;
+        top: 15%;
         justify-content: center;
       }
 
@@ -446,7 +479,7 @@
         left: 0;
         right: 0;
         top: auto;
-        bottom: 18%;
+        bottom: 19%;
         justify-content: center;
         gap: 10px;
       }
@@ -1762,7 +1795,7 @@
         const fullH = 2 * Math.tan((fov * Math.PI) / 360) * heroDist;
         const fullW = (innerWidth / innerHeight) * fullH;
 
-        const orbitW = Math.min(14.5, fullW * 0.78);
+        const orbitW = Math.min(14.5, fullW * (fullW < fullH ? 0.66 : 0.78));
         const orbitH = orbitW / (HERO_TEX_W / HERO_TEX_H);
         const heroFade = 1 - clamp(0, 1, g / 0.32);
 
